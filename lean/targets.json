@@ -9,5 +9,38 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-023350-1DFB-BardakovElectricSolutionLinearConjugacy",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "The electric solution of the tetrahedron equation is given by\n\\[D(x,y,z)=x+z+xyz,\\qquad R_E(x,y,z)=\\left(\\frac{xy}{D(x,y,z)},\\,D(x,y,z),\\,\\frac{yz}{D(x,y,z)}\\right).\\]\nDoes there exist a real linear solution \\(L\\colon\\mathbb R^3\\to\\mathbb R^3\\) of the tetrahedron equation and a real rational function \\(f\\) of one variable with a rational compositional inverse for which the following identity holds?\n\\[R_E=(f^{-1})^{\\times 3}\\circ L\\circ f^{\\times 3}.\\]",
+          "title": "Can the electric solution of the tetrahedron equation be obtained by conjugating a linear solution?",
+          "value": "Section 4.4 constructs rational solutions from linear ones by applying a common rational change of variable in each coordinate. This question tests whether that construction reaches the star–triangle solution of the tetrahedron equation."
+        },
+        "zh": {
+          "statement": "四面体方程的电路解由下式给出。\n\\[D(x,y,z)=x+z+xyz,\\qquad R_E(x,y,z)=\\left(\\frac{xy}{D(x,y,z)},\\,D(x,y,z),\\,\\frac{yz}{D(x,y,z)}\\right).\\]\n是否存在四面体方程的实线性解 \\(L\\colon\\mathbb R^3\\to\\mathbb R^3\\) 和具有有理复合逆的一元实有理函数 \\(f\\)，使下式成立？\n\\[R_E=(f^{-1})^{\\times 3}\\circ L\\circ f^{\\times 3}.\\]",
+          "title": "四面体方程的电路解能否由线性解共轭得到？",
+          "value": "第 4.4 节在各坐标上使用同一个有理变量变换，从线性解构造有理解。本题检验这种构造能否得到四面体方程的星—三角变换解。"
+        }
+      },
+      "source": {
+        "authors": [
+          "V. G. Bardakov",
+          "B. B. Chuzhinov",
+          "I. A. Emel’yanenkov",
+          "M. E. Ivanov",
+          "T. A. Kozlovskaya",
+          "V. E. Leshkov"
+        ],
+        "locator": "arXiv:2206.08906v1, §4.4, Question 4.20, p. 22. See p. 21 for the permitted conjugation and §5.1, Example 5.1, p. 23 for the electric solution.",
+        "path": "README.md",
+        "prior_credit": "Bardakov, Chuzhinov, Emel’yanenkov, Ivanov, Kozlovskaya and Leshkov pose the question in §4.4 and give the electric solution, arising from the star–triangle transformation of electrical networks, in Example 5.1.",
+        "revision": "98a0bdb248eeda6a96471a7cfa3d961cd528a804",
+        "sha256": "f754be77a976733b2d7bffa20f9f6e883a461f31e69d7fc1540f87033ee9d284"
+      },
+      "state": "preparing",
+      "target_digest": "8842944d5bb6d40b7d1f6e3bb69a916617898163edbba00b5a818283d0e2851b"
+    }
+  }
 }
