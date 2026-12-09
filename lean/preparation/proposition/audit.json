@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The outside electric coordinates are used where D is nonzero. The middle coordinate is used on all real triples. Clearing the additional denominators accommodates poles of f. The inverse tests require both fractions to be defined along the tested compositions.",
+      "clause": "electric-map",
+      "conclusion": "These coordinates specify the electric map referred to in the question on page 22. The middle coordinate remains D on its entire domain.",
+      "definitions": "The electric map has numerators xy, D, yz and respective denominators D, 1, D, where D = x + z + xyz. The middle coordinate is polynomial on the entire real input space.",
+      "dependencies": "The frozen target uses Mathlib real polynomials, coprimality, finite matrices and the cofinite filter. Sections 4.3 and 4.4 give matrix linearity and the common rational change of variable. Sections 3.1 and 5.1 give the equation and the electric formula.",
+      "hypotheses": "The outside electric coordinates are used where D is nonzero. The middle coordinate is used on all real triples. Clearing the additional denominators accommodates poles of f. The inverse tests require both fractions to be defined along the tested compositions.",
+      "nonvacuity": "The inverse hypothesis admits f(x) = x and g(x) = x, while the identity matrix satisfies the tetrahedron equation. The electric denominator D takes the nonzero value 2 at (1,0,1). Each electric coordinate is nonconstant, so substitution into any nonzero univariate polynomial has generically nonzero value.",
+      "quantifiers": "There are three coordinates at each real triple, with individual denominator conditions in the intertwining identity.",
+      "scope_and_credit": "V. Bardakov, B. Chuzhinov, I. Emel’yanenkov, M. Ivanov, T. Kozlovskaya and V. Leshkov pose Question 4.20 in the 17 June 2022 preprint. Example 5.1 identifies the electric solution with the classical Y–Δ transform. The review follows the preprint’s question and domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The outside electric coordinates are used where D is nonzero. The middle coordinate is used on all real triples. Clearing the additional denominators accommodates poles of f. The inverse tests require both fractions to be defined along the tested compositions.",
+      "clause": "linear-tetrahedron-solution",
+      "conclusion": "IsSolution is exactly the four-factor tetrahedron equation on this one linear map.",
+      "definitions": "The candidate linear map is an arbitrary real 3 by 3 matrix satisfying the tetrahedron equation on the four ordered triples of slots in a real six-tuple.",
+      "dependencies": "The frozen target uses Mathlib real polynomials, coprimality, finite matrices and the cofinite filter. Sections 4.3 and 4.4 give matrix linearity and the common rational change of variable. Sections 3.1 and 5.1 give the equation and the electric formula.",
+      "hypotheses": "onSlots inserts the three output coordinates in the indicated order. Its four triples are pairwise distinct internally and match the source triples after switching to zero-based indexing.",
+      "nonvacuity": "The inverse hypothesis admits f(x) = x and g(x) = x, while the identity matrix satisfies the tetrahedron equation. The electric denominator D takes the nonzero value 2 at (1,0,1). Each electric coordinate is nonconstant, so substitution into any nonzero univariate polynomial has generically nonzero value.",
+      "quantifiers": "The statement existentially quantifies a real matrix and requires equality of the two functions on the entire real six-dimensional space.",
+      "scope_and_credit": "V. Bardakov, B. Chuzhinov, I. Emel’yanenkov, M. Ivanov, T. Kozlovskaya and V. Leshkov pose Question 4.20 in the 17 June 2022 preprint. Example 5.1 identifies the electric solution with the classical Y–Δ transform. The review follows the preprint’s question and domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The outside electric coordinates are used where D is nonzero. The middle coordinate is used on all real triples. Clearing the additional denominators accommodates poles of f. The inverse tests require both fractions to be defined along the tested compositions.",
+      "clause": "rational-coordinate-change",
+      "conclusion": "The two inverse tests realize the rational compositional inverse required in Section 4.4.",
+      "definitions": "One univariate real rational function acts in all three slots. A reduced polynomial fraction represents each of f and g. The two cofinite composition identities express that they are mutual rational inverses.",
+      "dependencies": "The frozen target uses Mathlib real polynomials, coprimality, finite matrices and the cofinite filter. Sections 4.3 and 4.4 give matrix linearity and the common rational change of variable. Sections 3.1 and 5.1 give the equation and the electric formula.",
+      "hypotheses": "The scalar field is ℝ throughout. The cofinite tests encode univariate rational identities because every nonzero univariate real polynomial has finitely many real roots. In three variables the equalities are identities of rational maps over ℝ.",
+      "nonvacuity": "The inverse hypothesis admits f(x) = x and g(x) = x, while the identity matrix satisfies the tetrahedron equation. The electric denominator D takes the nonzero value 2 at (1,0,1). Each electric coordinate is nonconstant, so substitution into any nonzero univariate polynomial has generically nonzero value.",
+      "quantifiers": "One pair of univariate real rational fractions witnesses the existence of a uniform change of variable and its inverse for all three slots.",
+      "scope_and_credit": "V. Bardakov, B. Chuzhinov, I. Emel’yanenkov, M. Ivanov, T. Kozlovskaya and V. Leshkov pose Question 4.20 in the 17 June 2022 preprint. Example 5.1 identifies the electric solution with the classical Y–Δ transform. The review follows the preprint’s question and domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The outside electric coordinates are used where D is nonzero. The middle coordinate is used on all real triples. Clearing the additional denominators accommodates poles of f. The inverse tests require both fractions to be defined along the tested compositions.",
+      "clause": "conjugacy",
+      "conclusion": "The conjunction in wishpool_target_prop asks for existence in the affirmative direction. Composition with the common rational inverse recovers the reported conjugacy.",
+      "definitions": "The text asks whether there exist such f and L giving R_E = (f⁻¹)³ ∘ L ∘ f³. The frozen target tests f³ ∘ R_E = L ∘ f³ after clearing the denominators of f in each coordinate.",
+      "dependencies": "The frozen target uses Mathlib real polynomials, coprimality, finite matrices and the cofinite filter. Sections 4.3 and 4.4 give matrix linearity and the common rational change of variable. Sections 3.1 and 5.1 give the equation and the electric formula.",
+      "hypotheses": "Each real rational fraction admits a reduced representative. On the common nonempty Zariski-open set, the fraction equations and their cleared forms agree. Clearing the electric denominator as well yields a polynomial identity, so the cleared expression vanishes on the entire indicated electric-coordinate domain. This justifies the codomain denominators vanishing at some special inputs.",
+      "nonvacuity": "The inverse hypothesis admits f(x) = x and g(x) = x, while the identity matrix satisfies the tetrahedron equation. The electric denominator D takes the nonzero value 2 at (1,0,1). Each electric coordinate is nonconstant, so substitution into any nonzero univariate polynomial has generically nonzero value.",
+      "quantifiers": "The existential witnesses must satisfy all three coordinate identities for arbitrary real triples on the indicated electric-coordinate domains.",
+      "scope_and_credit": "V. Bardakov, B. Chuzhinov, I. Emel’yanenkov, M. Ivanov, T. Kozlovskaya and V. Leshkov pose Question 4.20 in the 17 June 2022 preprint. Example 5.1 identifies the electric solution with the classical Y–Δ transform. The review follows the preprint’s question and domain.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4e87f9de86ce965c310fcf0da1a87fee7aab7b6e708cf3b035d89af89a4e4304",
+  "repository": "lean4human/L4H-20261209-023350-1DFB-BardakovElectricSolutionLinearConjugacy",
+  "reviewer_operation": "site-review-4SAJJTaAOk6o1pNGXZpSOFL3HWh1qX6-exrJD_KDDq0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 4.20 on page 22 of arXiv:2206.08906v1 asks whether the electric solution can be obtained by conjugating a linear one. Page 21 of the same section defines the permitted conjugation, and Example 5.1 on page 23 gives the electric map. The question covers all real linear tetrahedron solutions and all common coordinatewise real rational changes with a rational inverse. Section 4.4 gives examples of this construction in other settings. The tropicalizations of Section 5 and the other questions of Section 4 concern separate objects. The four anchored clauses cover the electric map, matrix tetrahedron relation, common rational change of variable and its inverse, and the existence assertion with its full coordinatewise conjugacy.",
+  "source_digest": "f754be77a976733b2d7bffa20f9f6e883a461f31e69d7fc1540f87033ee9d284",
+  "target_id": "proposition"
+}
