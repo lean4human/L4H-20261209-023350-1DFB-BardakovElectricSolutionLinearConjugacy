@@ -1,0 +1,98 @@
+{
+  "clauses": [
+    {
+      "excerpt": "D(x,y,z)=x+z+xyz,\\qquad R_E(x,y,z)=\\left(\\frac{xy}{D(x,y,z)},\\,D(x,y,z),\\,\\frac{yz}{D(x,y,z)}\\right)",
+      "id": "electric-map",
+      "lean_fragment": "def BardakovElectric.numerator (x y z : ℝ) : Fin 3 → ℝ :=\n  ![x * y, BardakovElectric.D x y z, y * z]\n\ndef BardakovElectric.denominator (x y z : ℝ) : Fin 3 → ℝ :=\n  ![BardakovElectric.D x y z, 1, BardakovElectric.D x y z]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "L_{123}L_{145}L_{246}L_{356}=L_{356}L_{246}L_{145}L_{123}",
+      "id": "linear-tetrahedron-solution",
+      "lean_fragment": "  S 0 1 2 ∘ S 0 3 4 ∘ S 1 3 5 ∘ S 2 4 5 =\n    S 2 4 5 ∘ S 1 3 5 ∘ S 0 3 4 ∘ S 0 1 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The same function \\(f\\) acts in all three coordinates",
+      "id": "rational-coordinate-change",
+      "lean_fragment": "  ∃ (f g : BardakovElectric.RationalCoordinate) (L : Matrix (Fin 3) (Fin 3) ℝ),\n    BardakovElectric.InverseAfter f g ∧ BardakovElectric.InverseAfter g f",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "R_E=(f^{-1})^{\\times 3}\\circ L\\circ f^{\\times 3}",
+      "id": "conjugacy",
+      "lean_fragment": "    p s * (q x * q y * q z) =\n      q s * (L i 0 * p x * q y * q z + L i 1 * q x * p y * q z +\n        L i 2 * q x * q y * p z)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-98a0bdb248eeda6a96471a7cfa3d961cd528a804",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the existence of a real linear tetrahedron solution and a single invertible rational change of coordinate whose conjugate is the electric map given in Example 5.1.",
+      "credit": "V. Bardakov, B. Chuzhinov, I. Emel’yanenkov, M. Ivanov, T. Kozlovskaya and V. Leshkov pose Question 4.20 in the 17 June 2022 preprint. Example 5.1 identifies the electric solution with the classical Y–Δ transform. The review follows the preprint’s question and domain.",
+      "motivation": "Section 4.4 uses an invertible rational change of variable to construct rational simplex solutions from linear ones. The question asks whether it reaches the star–triangle solution of the tetrahedron equation.",
+      "statement": "The electric solution of the tetrahedron equation is given by\n\\[D(x,y,z)=x+z+xyz,\\qquad R_E(x,y,z)=\\left(\\frac{xy}{D(x,y,z)},\\,D(x,y,z),\\,\\frac{yz}{D(x,y,z)}\\right).\\]\nDoes there exist a real linear solution \\(L\\colon\\mathbb R^3\\to\\mathbb R^3\\) of the tetrahedron equation and a real rational function \\(f\\) of one variable with a rational compositional inverse for which the following identity holds?\n\\[R_E=(f^{-1})^{\\times 3}\\circ L\\circ f^{\\times 3}.\\]",
+      "title": "Can the electric solution of the tetrahedron equation be obtained by conjugating a linear solution?"
+    },
+    "zh": {
+      "contribution": "Lean 目标表达是否存在实线性四面体解和同一个一元可逆有理函数，使逐坐标共轭得到例 5.1 的电路解。",
+      "credit": "V. Bardakov、B. Chuzhinov、I. Emel’yanenkov、M. Ivanov、T. Kozlovskaya 和 V. Leshkov 于 2022 年 6 月 17 日提交的预印本提出问题 4.20，并在例 5.1 给出源自电网络星—三角变换的电路解。",
+      "motivation": "第 4.4 节以可逆有理变量变换将线性解化为有理解。问题 4.20 问四面体方程的星—三角电路解能否由这种构造得到。",
+      "statement": "四面体方程的电路解由下式给出。\n\\[D(x,y,z)=x+z+xyz,\\qquad R_E(x,y,z)=\\left(\\frac{xy}{D(x,y,z)},\\,D(x,y,z),\\,\\frac{yz}{D(x,y,z)}\\right).\\]\n是否存在四面体方程的实线性解 \\(L\\colon\\mathbb R^3\\to\\mathbb R^3\\) 和具有有理复合逆的一元实有理函数 \\(f\\)，使下式成立？\n\\[R_E=(f^{-1})^{\\times 3}\\circ L\\circ f^{\\times 3}.\\]",
+      "title": "四面体方程的电路解能否由线性解共轭得到？"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-023350-1DFB-BardakovElectricSolutionLinearConjugacy",
+  "review_scope": {
+    "boundary_cases": "The outside electric coordinates are used where D is nonzero. The middle coordinate is used on all real triples. Clearing the additional denominators accommodates poles of f. The inverse tests require both fractions to be defined along the tested compositions.",
+    "correspondence": {
+      "conclusion": "The text asks whether there exist such f and L giving R_E = (f⁻¹)³ ∘ L ∘ f³. The frozen target tests f³ ∘ R_E = L ∘ f³ after clearing the denominators of f in each coordinate.",
+      "correspondence": "Each real rational fraction admits a reduced representative. On the common nonempty Zariski-open set, the fraction equations and their cleared forms agree. Clearing the electric denominator as well yields a polynomial identity, so the cleared expression vanishes on the entire indicated electric-coordinate domain. This justifies the codomain denominators vanishing at some special inputs.",
+      "definitions": "The electric map has numerators xy, D, yz and respective denominators D, 1, D, where D = x + z + xyz. The middle coordinate is polynomial on the entire real input space. The candidate linear map is an arbitrary real 3 by 3 matrix satisfying the tetrahedron equation on the four ordered triples of slots in a real six-tuple.",
+      "hypotheses": "One univariate real rational function acts in all three slots. A reduced polynomial fraction represents each of f and g. The two cofinite composition identities express that they are mutual rational inverses.",
+      "reviewer": "site-review-4SAJJTaAOk6o1pNGXZpSOFL3HWh1qX6-exrJD_KDDq0",
+      "scope": "The question covers all real linear tetrahedron solutions and all common coordinatewise real rational changes with a rational inverse. Section 4.4 gives examples of this construction in other settings. The tropicalizations of Section 5 and the other questions of Section 4 concern separate objects.",
+      "source_statement": "Question 4.20 on page 22 of arXiv:2206.08906v1 asks whether the electric solution can be obtained by conjugating a linear one. Page 21 of the same section defines the permitted conjugation, and Example 5.1 on page 23 gives the electric map."
+    },
+    "dependencies": "The frozen target uses Mathlib real polynomials, coprimality, finite matrices and the cofinite filter. Sections 4.3 and 4.4 give matrix linearity and the common rational change of variable. Sections 3.1 and 5.1 give the equation and the electric formula.",
+    "domains": "The scalar field is ℝ throughout. The cofinite tests encode univariate rational identities because every nonzero univariate real polynomial has finitely many real roots. In three variables the equalities are identities of rational maps over ℝ.",
+    "nonvacuity": "The inverse hypothesis admits f(x) = x and g(x) = x, while the identity matrix satisfies the tetrahedron equation. The electric denominator D takes the nonzero value 2 at (1,0,1). Each electric coordinate is nonconstant, so substitution into any nonzero univariate polynomial has generically nonzero value.",
+    "preparer": "site-publication-98a0bdb248eeda6a96471a7cfa3d961cd528a804",
+    "reviewer": "site-review-4SAJJTaAOk6o1pNGXZpSOFL3HWh1qX6-exrJD_KDDq0",
+    "source_sha256": "f754be77a976733b2d7bffa20f9f6e883a461f31e69d7fc1540f87033ee9d284",
+    "target_digest": "8842944d5bb6d40b7d1f6e3bb69a916617898163edbba00b5a818283d0e2851b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "V. G. Bardakov",
+      "B. B. Chuzhinov",
+      "I. A. Emel’yanenkov",
+      "M. E. Ivanov",
+      "T. A. Kozlovskaya",
+      "V. E. Leshkov"
+    ],
+    "locator": "arXiv:2206.08906v1, §4.4, Question 4.20, p. 22. See p. 21 for the permitted conjugation and §5.1, Example 5.1, p. 23 for the electric solution.",
+    "path": "README.md",
+    "prior_credit": "Bardakov, Chuzhinov, Emel’yanenkov, Ivanov, Kozlovskaya and Leshkov pose the question in §4.4 and give the electric solution, arising from the star–triangle transformation of electrical networks, in Example 5.1.",
+    "revision": "98a0bdb248eeda6a96471a7cfa3d961cd528a804",
+    "sha256": "f754be77a976733b2d7bffa20f9f6e883a461f31e69d7fc1540f87033ee9d284"
+  },
+  "source_digest": "f754be77a976733b2d7bffa20f9f6e883a461f31e69d7fc1540f87033ee9d284",
+  "sources": {
+    "README.md": {
+      "sha256": "f754be77a976733b2d7bffa20f9f6e883a461f31e69d7fc1540f87033ee9d284"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Polynomial.Roots\nimport Mathlib.Data.Matrix.Basic\nimport Mathlib.Basic.Real.Basic\nimport Mathlib.Order.Filter.Cofinite\n\n/-- The common denominator in the electric solution of Example 5.1. -/\ndef BardakovElectric.D (x y z : ℝ) : ℝ := x + z + x * y * z\n\ndef BardakovElectric.numerator (x y z : ℝ) : Fin 3 → ℝ :=\n  ![x * y, BardakovElectric.D x y z, y * z]\n\ndef BardakovElectric.denominator (x y z : ℝ) : Fin 3 → ℝ :=\n  ![BardakovElectric.D x y z, 1, BardakovElectric.D x y z]\n\n/-- Apply the matrix to the three indicated slots and leave the other slots fixed. -/\ndef BardakovElectric.onSlots (L : Matrix (Fin 3) (Fin 3) ℝ)\n    (i j k : Fin 6) (v : Fin 6 → ℝ) : Fin 6 → ℝ :=\n  let w := L.mulVec ![v i, v j, v k]\n  Function.update (Function.update (Function.update v i (w 0)) j (w 1)) k (w 2)\n\n/-- The tetrahedron equation, with slot indices starting at zero. -/\ndef BardakovElectric.IsSolution (L : Matrix (Fin 3) (Fin 3) ℝ) : Prop :=\n  let S := BardakovElectric.onSlots L\n  S 0 1 2 ∘ S 0 3 4 ∘ S 1 3 5 ∘ S 2 4 5 =\n    S 2 4 5 ∘ S 1 3 5 ∘ S 0 3 4 ∘ S 0 1 2\n\n/-- A real rational function written as a reduced fraction. -/\nstructure BardakovElectric.RationalCoordinate where\n  num : Polynomial ℝ\n  denom : Polynomial ℝ\n  denom_ne_zero : denom ≠ 0\n  reduced : IsCoprime num denom\n\nnoncomputable def BardakovElectric.RationalCoordinate.value (f : BardakovElectric.RationalCoordinate)\n    (x : ℝ) : ℝ :=\n  f.num.eval x / f.denom.eval x\n\n/-- A univariate rational identity can be tested away from finitely many real points. -/\ndef BardakovElectric.InverseAfter (f g : BardakovElectric.RationalCoordinate) : Prop :=\n  ∀ᶠ x : ℝ in Filter.cofinite,\n    f.denom.eval x ≠ 0 ∧ g.denom.eval (f.value x) ≠ 0 ∧ g.value (f.value x) = x\n\n/-- The three coordinates of f^3 ∘ R_E = L ∘ f^3, after clearing the\ndenominators of f. Each electric coordinate is taken on its own domain. -/\ndef BardakovElectric.Intertwines (f : BardakovElectric.RationalCoordinate)\n    (L : Matrix (Fin 3) (Fin 3) ℝ) : Prop :=\n  ∀ (x y z : ℝ) (i : Fin 3), BardakovElectric.denominator x y z i ≠ 0 →\n    let p := f.num.eval\n    let q := f.denom.eval\n    let s := BardakovElectric.numerator x y z i / BardakovElectric.denominator x y z i\n    p s * (q x * q y * q z) =\n      q s * (L i 0 * p x * q y * q z + L i 1 * q x * p y * q z +\n        L i 2 * q x * q y * p z)\n\n/-- Bardakov et al., arXiv:2206.08906v1, Question 4.20. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (f g : BardakovElectric.RationalCoordinate) (L : Matrix (Fin 3) (Fin 3) ℝ),\n    BardakovElectric.InverseAfter f g ∧ BardakovElectric.InverseAfter g f ∧\n      BardakovElectric.IsSolution L ∧\n      BardakovElectric.Intertwines f L\n",
+    "state": "preparing",
+    "target_digest": "8842944d5bb6d40b7d1f6e3bb69a916617898163edbba00b5a818283d0e2851b"
+  },
+  "target_id": "proposition"
+}
